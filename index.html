@@ -38,14 +38,14 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:.98;letter-spaci
 #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:70}
 
 /* nav */
-nav.top{position:fixed;inset:0 0 auto 0;z-index:60;padding:16px 0;transition:background .35s,padding .35s,box-shadow .35s}
+nav.top{position:fixed;inset:0 0 auto 0;z-index:60;padding:10px 0;background:var(--night);box-shadow:0 1px 0 rgba(255,255,255,.08),0 10px 30px -12px rgba(0,0,0,.5);visibility:hidden;transform:translateY(-100%)}
 nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
 nav.top .brand{display:block;width:132px}
 nav.top .brand img{width:100%}
 nav.top ul{display:flex;gap:30px;list-style:none;align-items:center}
 nav.top ul a{color:#fff;text-decoration:none;font-weight:500;font-size:.92rem;opacity:.88}
 nav.top ul a:hover{opacity:1}
-nav.top.solid{background:rgba(23,11,42,.92);backdrop-filter:blur(12px);padding:8px 0;box-shadow:0 1px 0 rgba(255,255,255,.06)}
+nav.top.solid{visibility:visible;transform:none}
 nav.top .btn{padding:.75em 1.3em}
 .menu-btn{display:none;background:none;border:0;color:#fff;font:600 .9rem var(--sans);cursor:pointer}
 @media(max-width:900px){
@@ -60,7 +60,7 @@ nav.top .btn{padding:.75em 1.3em}
 .hero .bg{position:absolute;inset:-8% 0 0 0;background:url(media/serve-team.jpg) 60% 35%/cover;will-change:transform}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(23,11,42,.93) 0%,rgba(30,10,60,.72) 40%,rgba(30,10,60,.12) 75%),linear-gradient(180deg,rgba(23,11,42,.55) 0%,rgba(23,11,42,0) 28%,rgba(23,11,42,.8) 100%)}
 @media(max-width:760px){.hero .bg{background-position:68% 30%}.hero::after{background:linear-gradient(180deg,rgba(23,11,42,.5) 0%,rgba(23,11,42,.6) 40%,rgba(23,11,42,.95) 100%)}}
-.hero{padding-top:110px}
+.hero{padding-top:60px}
 .hero .inner{position:relative;z-index:2;padding-bottom:10vh;will-change:transform,opacity}
 .hero .eyebrow{color:var(--gold)}
 .hero h1{font-size:clamp(2.8rem,6vw,5.8rem);max-width:13ch;margin:.3em 0 .25em}
@@ -308,7 +308,7 @@ footer .fine{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,
   <div class="bg" id="heroBg" role="img" aria-label="One Voice NOLA's Serve Team stirring a big pot over a burner"></div>
   <div class="wrap inner" id="heroInner">
     <span class="eyebrow">Food disaster ministry · Belle Chasse, Louisiana</span>
-    <h1>When the storm passes, we bring supper.<span class="serif">Serving meals. Serving Christ. Spreading the Gospel.</span></h1>
+    <h1><span id="supper">When the storm passes, we bring supper.</span><span class="serif">Serving meals. Serving Christ. Spreading the Gospel.</span></h1>
     <p>We're a handful of South Louisiana churches and a lot of volunteers who load the trucks when disaster hits somebody's hometown. We cook big, we serve it hot, and we stay long enough to pray with you.</p>
     <div class="ctas">
       <a class="btn btn-gold" href="https://onrealm.org/OneVoiceNola/-/form/give/now" target="_blank" rel="noopener">Give a hot meal</a>
@@ -607,7 +607,7 @@ footer .fine{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const nav = $('#nav'), prog = $('#progress'), heroBg = $('#heroBg'), heroInner = $('#heroInner');
   const pars = $$('.par'), plates = $('#plates'), track = $('#track'), trackImgs = [...track.querySelectorAll('img')];
-  const mgive = $('#mgive'), verse = $('#verseText');
+  const mgive = $('#mgive'), verse = $('#verseText'), supper = $('#supper');
 
   $('#menuBtn').onclick = () => $('#menu').classList.toggle('open');
   $$('#menu a').forEach(a => a.addEventListener('click', () => $('#menu').classList.remove('open')));
@@ -665,7 +665,7 @@ footer .fine{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,
   let ticking = false;
   const onScroll = () => {
     const y = scrollY, h = innerHeight;
-    nav.classList.toggle('solid', y > h*0.5);
+    nav.classList.toggle('solid', supper.getBoundingClientRect().bottom < 0);
     prog.style.width = (y / (document.documentElement.scrollHeight - h) * 100) + '%';
     mgive.classList.toggle('show', y > h);
     if (reduce) return;
