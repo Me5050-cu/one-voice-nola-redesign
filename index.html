@@ -153,6 +153,21 @@ nav.top .btn{padding:.75em 1.3em}
 .trip .verse{margin-top:14px;font:italic .95rem var(--serif);color:var(--purple-2)}
 @media(max-width:860px){.trip{grid-template-columns:1fr;gap:26px}.trip:nth-child(even) .vid{order:0}}
 
+.more{margin-top:20px;border-top:1px solid #e4dfe8;padding-top:44px}
+.more h3{font-size:1.6rem;color:var(--night);margin-bottom:22px}
+.more ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.more li{background:var(--cream);border-radius:4px;padding:20px 18px;border-top:3px solid var(--purple-2)}
+.more li.now{background:var(--night);color:#fff;border-top-color:var(--gold)}
+.more li b{display:block;font:400 1.3rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:6px 0 4px}
+.more li small{font:600 .7rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--purple-2)}
+.more li.now small{color:var(--gold)}
+.more li span{font-size:.9rem;opacity:.8}
+.more .fbline{margin-top:24px;color:var(--muted);font-size:.95rem}
+.more .fbline a{color:var(--purple);font-weight:600}
+@media(max-width:900px){.more ul{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.more ul{grid-template-columns:1fr}}
+.social{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600}
+.social svg{flex:0 0 auto}
 /* plates: horizontal scroll */
 .plates{position:relative;background:var(--night);color:#fff}
 .plates .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
@@ -283,6 +298,7 @@ footer .fine{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,
       <li><a href="#join">Volunteer</a></li>
       <li><a href="#partners">Partners</a></li>
       <li><a href="#contact">Contact</a></li>
+      <li><a class="social" href="https://www.facebook.com/onevoice.22/" target="_blank" rel="noopener" aria-label="One Voice NOLA on Facebook"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.5V21h3z"/></svg></a></li>
       <li><a class="btn btn-gold" href="https://onrealm.org/OneVoiceNola/-/form/give/now" target="_blank" rel="noopener">Donate</a></li>
     </ul>
   </div>
@@ -419,13 +435,24 @@ footer .fine{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,
         <div class="verse">"When you pass through the waters, I will be with you." Isaiah 43:2</div>
       </div>
     </article>
+
+    <div class="more rv">
+      <h3>Other places we've served</h3>
+      <ul>
+        <li class="now"><small>June 2026</small><b>Avoyelles Parish, LA</b><span>Flooding from Tropical Storm Arthur</span></li>
+        <li><small>2024</small><b>Valdosta, GA</b><span>Hurricane Helene</span></li>
+        <li><small>Tornado</small><b>Clarksville, TN</b><span>A community hit by a catastrophic tornado</span></li>
+        <li><small>Close to home</small><b>Slidell, LA</b><span>Our own neighbors across the lake</span></li>
+      </ul>
+      <p class="fbline">We post every deployment as it happens. <a href="https://www.facebook.com/onevoice.22/" target="_blank" rel="noopener">Follow along on Facebook</a> to pray with us in real time.</p>
+    </div>
   </div>
 </section>
 
 <section class="plates" id="plates">
   <div class="pin">
     <div class="intro">
-      <span class="eyebrow">What's on the plate</span>
+      <span class="eyebrow">Serving souls through bowls</span>
       <h2>Real food. Cooked like you're family.</h2>
       <p>We don't hand out sandwiches and call it a day. These are actual plates from actual deployments.</p>
     </div>
@@ -452,7 +479,7 @@ footer .fine{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,
     </div>
     <div class="side">
       <span class="eyebrow">Where the name comes from</span>
-      <p>We still worship together. Discipleship, evangelism and raising up leaders are why we exist; the meals are how we live it out.</p>
+      <p>We still worship together, and our live worship nights still come with free food and plenty of fellowship. Discipleship, evangelism and raising up leaders are why we exist; the meals are how we live it out.</p>
       <p>Our prayer is to see New Orleans and its culture changed by Jesus, one neighborhood and one plate at a time.</p>
       <div class="thumbs"><img src="media/band.jpg" alt="Worship band on stage"><img src="media/worship-purple.jpg" alt="Worship in purple light"></div>
     </div>
@@ -545,6 +572,7 @@ footer .fine{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,
         <div><dt>Call</dt><dd><a href="tel:5045990932">504-599-0932</a></dd></div>
         <div><dt>Email</dt><dd><a href="mailto:info@onevoicenola.com">info@onevoicenola.com</a></dd></div>
         <div><dt>Home base</dt><dd>Belle Chasse, Louisiana</dd></div>
+        <div><dt>Follow</dt><dd><a class="social" href="https://www.facebook.com/onevoice.22/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.5V21h3z"/></svg>facebook.com/onevoice.22</a></dd></div>
       </dl>
     </div>
     <form class="msg rv" id="msgForm">
@@ -565,7 +593,7 @@ footer .fine{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,
         <p>A food disaster ministry from Belle Chasse, Louisiana. Serving meals, serving Christ, spreading the Gospel.</p>
       </div>
       <div><h4>Explore</h4><ul><li><a href="#story">Who we are</a></li><li><a href="#responses">Hope on the ground</a></li><li><a href="#join">Get involved</a></li><li><a href="#partners">Corporate partners</a></li></ul></div>
-      <div><h4>Reach us</h4><ul><li><a href="tel:5045990932">504-599-0932</a></li><li><a href="mailto:info@onevoicenola.com">info@onevoicenola.com</a></li><li><a href="https://onrealm.org/OneVoiceNola/-/form/give/now" target="_blank" rel="noopener">Donate</a></li><li><a href="https://form.jotform.com/231305513472144" target="_blank" rel="noopener">Volunteer sign-up</a></li></ul></div>
+      <div><h4>Reach us</h4><ul><li><a href="tel:5045990932">504-599-0932</a></li><li><a href="mailto:info@onevoicenola.com">info@onevoicenola.com</a></li><li><a href="https://onrealm.org/OneVoiceNola/-/form/give/now" target="_blank" rel="noopener">Donate</a></li><li><a href="https://form.jotform.com/231305513472144" target="_blank" rel="noopener">Volunteer sign-up</a></li><li><a class="social" href="https://www.facebook.com/onevoice.22/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.5V21h3z"/></svg>Facebook</a></li></ul></div>
     </div>
     <div class="fine"><span>© 2026 One Voice NOLA. All rights reserved.</span><span>Member, Louisiana VOAD</span></div>
   </div>
